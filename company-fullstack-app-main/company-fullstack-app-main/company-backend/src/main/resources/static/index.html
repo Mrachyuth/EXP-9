@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Company Management System</title>
+</head>
+
+<body>
+
+<h1>Company Employees</h1>
+
+<button onclick="loadEmployees()">Load Employees</button>
+
+<ul id="employeeList"></ul>
+
+<script>
+
+function loadEmployees() {
+
+fetch("http://localhost:8080/api/employees")
+.then(response => response.json())
+.then(data => {
+
+const list = document.getElementById("employeeList");
+
+list.innerHTML = "";
+
+data.forEach(emp => {
+
+const li = document.createElement("li");
+
+li.textContent = emp.name + " - " + emp.department;
+
+list.appendChild(li);
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
